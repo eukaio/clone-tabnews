@@ -6,6 +6,10 @@ services:
       - ../.env.development
     ports:
       - "5432:5432"
+    # Banco de desenvolvimento e testes é descartável. Sem isso, a imagem do
+    # Postgres cria um volume anônimo novo a cada `down` + `up`, que fica órfão.
+    tmpfs:
+      - /var/lib/postgresql/data
   mailcatcher:
     container_name: "mailcatcher-dev"
     image: "sj26/mailcatcher"
